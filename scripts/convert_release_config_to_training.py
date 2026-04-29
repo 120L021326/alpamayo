@@ -66,8 +66,8 @@ TARGET_REMAP = {
     "alpamayo1_5.diffusion.": "alpamayo_r1.diffusion.",
 }
 
-DEFAULT_VLM_NAME_OR_PATH = "nvidia/Cosmos-Reason2-8B"
-DEFAULT_ALPAMAYO_MODEL = "nvidia/Alpamayo-1.5-10B"
+DEFAULT_VLM_NAME_OR_PATH = "/workspace/.cache/modelscope/hub/models/nv-community/Cosmos-Reason2-8B"
+DEFAULT_ALPAMAYO_MODEL = "/workspace/.cache/modelscope/hub/models/nv-community/Alpamayo-R1-10B"
 
 
 def _default_output_dir(model: str) -> str:
@@ -330,7 +330,9 @@ def main() -> None:
     print(f"{'=' * 70}\n")
 
     # Step 1-2: Download models
-    alpamayo_path, vlm_path = download_models(args.alpamayo_model, args.vlm_name_or_path)
+    # alpamayo_path, vlm_path = download_models(args.alpamayo_model, args.vlm_name_or_path)
+    alpamayo_path = Path("/workspace/.cache/modelscope/hub/models/nv-community/Alpamayo-R1-10B")
+    vlm_path = Path("/workspace/.cache/modelscope/hub/models/nv-community/Cosmos-Reason2-8B")
 
     # Step 3-4: Symlink weights, copy generation config, convert config
     actions = setup_output_dir(output_dir, alpamayo_path, vlm_path, args.vlm_name_or_path)
